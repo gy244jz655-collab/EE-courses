@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>מתכנן קורסי בחירה - הנדסת חשמל בטכניון</title>
+  <style>
+    :root {
+      --app-font: "Segoe UI", Arial, "Noto Sans Hebrew", sans-serif;
+      --ink: #18212f;
+      --muted: #607086;
+      --line: #dbe3ee;
+      --bg: #f6f8fb;
+      --panel: #ffffff;
+      --ok: #147d64;
+      --warn: #a45c00;
+      --bad: #b42318;
+      --blue: #2d6cdf;
+      --teal: #0f8f8c;
+      --green: #4b8b35;
+      --orange: #d47a1f;
+      --purple: #7657c8;
+      --pink: #b94d7c;
+      --cyan: #287ca8;
+      --lime: #758b18;
+      --red: #c04a43;
+      --gray: #6d7280;
+      --shadow: 0 12px 30px rgba(24, 33, 47, .08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: var(--app-font) !important;
+    }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.45;
+    }
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 22px;
+    }
+    .topbar {
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 38px);
+      letter-spacing: 0;
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-start;
+    }
+    button, label.file {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      min-height: 38px;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    button.danger { color: var(--bad); }
+    input[type="file"] { display: none; }
+    main.wrap {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    aside {
+      position: sticky;
+      top: 94px;
+      display: grid;
+      gap: 14px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+    .panel.pad { padding: 16px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      background: #fbfcfe;
+    }
+    .stat b {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 2px;
+    }
+    .stat span { color: var(--muted); font-size: 12px; }
+    .status {
+      display: grid;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .notice {
+      border-radius: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: #fbfcfe;
+      font-size: 14px;
+    }
+    .notice.ok { border-color: rgba(20,125,100,.25); background: #eefaf6; color: var(--ok); }
+    .notice.warn { border-color: rgba(164,92,0,.25); background: #fff7e8; color: var(--warn); }
+    .notice.bad { border-color: rgba(180,35,24,.25); background: #fff1ef; color: var(--bad); }
+    .filters {
+      display: grid;
+      gap: 10px;
+    }
+    .filters input, .filters select, .filters textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      min-height: 40px;
+      padding: 8px 10px;
+      font: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+    .filters textarea { min-height: 68px; resize: vertical; }
+    .course-filter-bar textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      min-height: 58px;
+      padding: 8px 10px;
+      font: inherit;
+      background: #fff;
+      color: var(--ink);
+      resize: vertical;
+    }
+    .course-tools {
+      grid-template-columns: minmax(220px, 1fr) 220px 220px;
+    }
+    .course-switches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .checkline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .chains {
+      display: grid;
+      gap: 10px;
+      max-height: calc(100vh - 360px);
+      min-height: 520px;
+      overflow: auto;
+      padding-inline-end: 4px;
+    }
+    .chain {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .chain.active {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+    .chain.done { border-color: rgba(20,125,100,.35); background: #f2fbf8; }
+    .chain.double { border-color: rgba(45,108,223,.35); background: #f2f7ff; }
+    .chain-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+    .chain-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 99px;
+      flex: 0 0 10px;
+      background: var(--blue);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 24px;
+      border-radius: 99px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #edf2f7;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .badge.ok { background: #dff5ec; color: var(--ok); }
+    .badge.double { background: #e2edff; color: var(--blue); }
+    .req {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .progress {
+      height: 8px;
+      background: #edf2f7;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .bar {
+      height: 100%;
+      width: 0;
+      background: var(--ok);
+      transition: width .2s ease;
+    }
+    .toolbar {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) 220px 170px;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .course-filter-bar {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .segmented, .chain-picks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .segmented button.active, .chain-pick.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .chain-pick {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .course-scroll {
+      max-height: calc(100vh - 250px);
+      overflow: auto;
+      padding-inline-end: 4px;
+    }
+    .course {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 13px;
+      min-height: 162px;
+      display: grid;
+      gap: 9px;
+      box-shadow: 0 8px 20px rgba(24,33,47,.05);
+    }
+    .course.taken {
+      border-color: rgba(20,125,100,.45);
+      background: #f7fffc;
+    }
+    .course-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: start;
+    }
+    .code {
+      direction: ltr;
+      display: inline-block;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    h2, h3 { margin: 0; letter-spacing: 0; }
+    h2 { font-size: 18px; }
+    h3 { font-size: 16px; }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      border-radius: 99px;
+      padding: 4px 8px;
+      font-size: 12px;
+      background: #eef2f7;
+      color: #3f4b5f;
+      max-width: 100%;
+    }
+    .course button {
+      width: 100%;
+      margin-top: auto;
+    }
+    .empty {
+      padding: 26px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .small { color: var(--muted); font-size: 13px; }
+    @media (max-width: 920px) {
+      .topbar, main.wrap, .toolbar, .course-tools { grid-template-columns: 1fr; }
+      aside { position: static; max-height: none; overflow: visible; }
+      header { position: static; }
+      .chains, .course-scroll { max-height: 62vh; }
+    }
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 12px;
+      }
+      .topbar {
+        gap: 12px;
+      }
+      h1 {
+        font-size: 24px;
+        line-height: 1.18;
+      }
+      .subtitle {
+        font-size: 13px;
+      }
+      .actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+      }
+      button, label.file {
+        width: 100%;
+        min-height: 42px;
+        padding: 8px 10px;
+        font-size: 13px;
+      }
+      main.wrap {
+        gap: 12px;
+      }
+      .panel.pad {
+        padding: 12px;
+      }
+      .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .stat {
+        padding: 8px 6px;
+      }
+      .stat b {
+        font-size: 20px;
+      }
+      .stat span {
+        font-size: 11px;
+      }
+      .section-title {
+        align-items: stretch;
+        gap: 8px;
+      }
+      .section-title h2 {
+        align-self: center;
+      }
+      .chains {
+        min-height: 0;
+        max-height: 44vh;
+      }
+      .chain {
+        padding: 10px;
+      }
+      .chain-head {
+        align-items: flex-start;
+      }
+      .chain-title {
+        font-size: 14px;
+      }
+      .req {
+        font-size: 11px;
+      }
+      .course-filter-bar {
+        gap: 8px;
+      }
+      .segmented {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+      .chain-picks {
+        max-height: 28vh;
+        overflow: auto;
+        padding-inline-end: 4px;
+      }
+      .chain-pick {
+        width: auto;
+        max-width: 100%;
+        min-height: 36px;
+        font-size: 12px;
+      }
+      .course-switches {
+        display: grid;
+        gap: 8px;
+      }
+      .checkline {
+        font-size: 12px;
+      }
+      .course-scroll {
+        max-height: 64vh;
+      }
+      .course-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .course {
+        min-height: 0;
+        padding: 11px;
+      }
+      .course-top {
+        gap: 8px;
+      }
+      .badge {
+        font-size: 11px;
+        padding: 2px 7px;
+      }
+      h3 {
+        font-size: 15px;
+      }
+      .tag {
+        font-size: 11px;
+      }
+    }
+    @media print {
+      header, .filters, .actions, .course button, .toolbar { display: none !important; }
+      body { background: #fff; }
+      main.wrap { display: block; }
+      aside { position: static; margin-bottom: 16px; }
+      .panel, .course { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div>
+        <h1>מתכנן קורסי בחירה - הנדסת חשמל</h1>
+        <p class="subtitle">מבוסס על סילבוס הפקולטה להנדסת חשמל ומחשבים, תשפ"ה 2024/2025. הכלי מיועד לתכנון אישי ואינו מחליף אישור מזכירות/יועץ.</p>
+      </div>
+      <div class="actions">
+        <button class="primary" id="exportJson">ייצוא תכנון</button>
+        <label class="file">ייבוא תכנון<input id="importJson" type="file" accept="application/json"></label>
+        <button id="exportCsv">ייצוא CSV</button>
+        <button id="shareLink">קישור שיתוף</button>
+        <button id="printPlan">הדפסה/PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <aside>
+      <section class="panel pad">
+        <div class="section-title">
+          <h2>מצב התכנון</h2>
+          <button class="danger" id="clearAll">ניקוי</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="takenCount">0</b><span>קורסים שסומנו</span></div>
+          <div class="stat"><b id="takenCredits">0</b><span>נקודות בחירה</span></div>
+          <div class="stat"><b id="chainUnits">0</b><span>שרשראות נסגרו</span></div>
+        </div>
+        <div class="status" id="statusBox"></div>
+      </section>
+
+      <section class="panel pad">
+        <div class="section-title">
+          <h2>שרשראות התמחות</h2>
+          <button id="allChains">כל השרשראות</button>
+        </div>
+        <div class="chains" id="chains"></div>
+      </section>
+    </aside>
+
+    <section>
+      <div class="panel pad">
+        <div class="course-filter-bar">
+          <div class="segmented" aria-label="מצב הצגת קורסים">
+            <button id="modeAll" class="active">כל הקורסים</button>
+            <button id="modeChains">לפי שרשראות ספציפיות</button>
+          </div>
+          <div class="chain-picks" id="chainPicks" aria-label="בחירת שרשראות לסינון"></div>
+          <div class="course-tools filters">
+            <input id="search" type="search" placeholder="חיפוש לפי שם או מספר קורס">
+            <select id="chainFilter"></select>
+            <select id="kindFilter">
+              <option value="all">כל סוגי הקורסים</option>
+              <option value="faculty">בחירה פקולטית</option>
+              <option value="lab">מעבדות</option>
+              <option value="external">קורסים מחוץ לפקולטה שמופיעים בשרשראות</option>
+            </select>
+          </div>
+          <div class="course-switches">
+            <label class="checkline"><input id="onlyMissing" type="checkbox"> הצג רק קורסים שיכולים לקדם שרשרת לא סגורה</label>
+            <label class="checkline"><input id="onlyTaken" type="checkbox"> הצג רק קורסים שסומנו</label>
+          </div>
+        </div>
+        <div class="section-title">
+          <h2>קורסים פקולטיים וקשורים לשרשראות</h2>
+          <span class="small" id="visibleCount"></span>
+        </div>
+        <div class="course-scroll">
+          <div class="course-grid" id="courses"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const COLORS = ["#2d6cdf","#0f8f8c","#4b8b35","#d47a1f","#7657c8","#b94d7c","#287ca8","#758b18","#c04a43","#6d7280","#0f766e","#8a5a2b","#477998"];
+
+    const baseCourses = [
+      ["00440000","פרויקט מחקרי למצטיינים 1",4,"faculty"],["00440001","פרויקט מחקרי למצטיינים 2",4,"faculty"],
+      ["00440003","קורס בנושא מיוחד",1,"faculty"],["00440004","קורס בנושא מיוחד 2",2,"faculty"],["00440005","קורס בנושא מיוחד 3",3,"faculty"],
+      ["00440101","מבוא למערכות תוכנה",3,"faculty"],["00440114","מתמטיקה דיסקרטית ח'",3,"faculty"],["00440124","אלקטרוניקה פיסיקלית",3,"faculty"],
+      ["00440139","ממירי מתח ממותגים",3,"faculty"],["00440140","שדות אלקטרומגנטיים",3.5,"faculty"],["00440148","גלים ומערכות מפולגות",3,"faculty"],
+      ["00440170","פרויקט מיוחד",4,"faculty"],["00440173","פרויקט שנתי בתעשייה",8,"faculty"],["00440175","פרסום מאמר מדעי",1,"faculty"],
+      ["00440176","פרויקט ב' בתעשייה",4,"faculty"],["00440177","פרויקט ב' מיוחד בתעשייה",4,"faculty"],["00440180","נושא אישי למצטיינים",4,"faculty"],
+      ["00440184","נושאים מתקדמים למצטיינים",2,"faculty"],["00440185","נושא מיוחד למצטיינים",1,"faculty"],
+      ["00440191","מערכות בקרה 1",4,"faculty"],["00440198","מבוא לעיבוד ספרתי של אותות",3,"faculty"],["00440202","אותות אקראיים",3,"faculty"],
+      ["00440214","טכניקות קליטה ושידור",3,"faculty"],["00440231","התקנים אלקטרוניים 1 (MOS)",4,"faculty"],["00440239","תהליכים במיקרואלקטרוניקה",3.5,"faculty"],
+      ["00440294","מכשור אלקטרוני",3,"faculty"],["00440334","רשתות מחשבים ואינטרנט 1",3,"faculty"],["00450001","פרויקט מבוא בהנדסת חשמל ומחשבים",1,"faculty"],
+      ["00450002","מבט-על להנדסת חשמל ומחשבים",1,"faculty"],["00450003","קורס בנושא מיוחד 4",1,"faculty"],["00450004","קורס בנושא מיוחד 5",2,"faculty"],
+      ["00450005","קורס בנושא מיוחד 6",3,"faculty"],["00460001","הנדסת מערכות תוכנה מבוזרות",3,"faculty"],["00460002","תכן וניתוח אלגוריתמים",3,"faculty"],
+      ["00460003","קורס מתקדם בנושא מיוחד",1,"faculty"],["00460004","קורס מתקדם בנושא מיוחד 2",2,"faculty"],["00460005","רשתות מחשבים ואינטרנט 2",3,"faculty"],
+      ["00460006","קורס מתקדם בנושא מיוחד 3",3,"faculty"],["00460010","הסקה סטטיסטית",3,"faculty"],["00460012","מבוא לאלקטרוניקה גמישה אורגנית",3,"faculty"],
+      ["00460041","רשתות עצביות ביולוגיות",3,"faculty"],["00460042","מבוא למערכות הספק ורשת חכמה",3.5,"faculty"],["00460044","מערכות אנרגיה מתחדשת",3,"faculty"],
+      ["00460045","תכן ממירים ממותגים",3,"faculty"],["00460052","אופטואלקטרוניקה קוונטית",3,"faculty"],["00460053","אופטיקה קוונטית",3,"faculty"],
+      ["00460054","חישוב קוונטי מודרני",3,"faculty"],["00460055","ננו-פוטוניקה",3,"faculty"],["00460129","פיזיקה של מצב מוצק ח'",3,"faculty"],
+      ["00460187","תכן מעגלים אנלוגיים",3,"faculty"],["00460188","מעגלים אלקטרוניים לאותות מעורבים",3,"faculty"],["00460189","תכן מסננים אנלוגיים",3,"faculty"],
+      ["00460192","מערכות בקרה 2",3,"faculty"],["00460195","מערכות לומדות",3.5,"faculty"],["00460196","בקרה לא לינארית",3,"faculty"],
+      ["00460197","שיטות חישוביות באופטימיזציה",3,"faculty"],["00460200","עיבוד וניתוח תמונות",3,"faculty"],["00460201","עיבוד אותות אקראיים",3,"faculty"],
+      ["00460202","עיבוד וניתוח מידע",3,"faculty"],["00460203","תכנון ולמידה מחיזוקים",3,"faculty"],["00460204","תקשורת אנלוגית",3,"faculty"],
+      ["00460205","מבוא לתורת הקידוד בתקשורת",3,"faculty"],["00460206","מבוא לתקשורת ספרתית",3,"faculty"],["00460208","טכניקות תקשורת מודרניות",3,"faculty"],
+      ["00460209","מבנה מערכות הפעלה",3.5,"faculty"],["00460210","מעבדה במערכות הפעלה",1,"faculty"],["00460211","למידה עמוקה",3,"faculty"],
+      ["00460212","מבוא לרובוטיקה ח'",3,"faculty"],["00460213","רובוטים ניידים",3,"faculty"],["00460214","פרויקט ברובוטים ניידים",1,"faculty"],
+      ["00460215","למידה עמוקה וחבורות",3,"faculty"],["00460216","מיקרוגלים",3,"faculty"],["00460225","עקרונות פיסיקליים של התקני מוליכים למחצה",3,"faculty"],
+      ["00460230","התקנים אלקטרוניים מתקדמים",3,"faculty"],["00460232","פרקים בננואלקטרוניקה",3,"faculty"],["00460237","מבוא למעגלים משולבים - VLSI",3,"faculty"],
+      ["00460239","מעבדה בננו-אלקטרוניקה",3,"faculty"],["00460240","התקנים קוואנטיים על מוליכים",3,"faculty"],["00460241","מכניקה קוונטית",3,"faculty"],
+      ["00460242","פיזיקה סטטיסטית להנדסת חשמל",3,"faculty"],["00460243","טכנולוגיות קוונטיות",3,"faculty"],["00460244","תופעות גלים",3,"faculty"],
+      ["00460248","פוטוניקה ולייזרים",3,"faculty"],["00460249","מערכות אלקטרו-אופטיות",3,"faculty"],["00460250","אי לינאריות ומבנים מחזוריים בפוטוניקה",3,"faculty"],
+      ["00460251","פוטוניקה בסיליקון",3,"faculty"],["00460256","אנטנות וקרינה",3,"faculty"],["00460265","ארכיטקטורות מתקדמות ומעגלים בשילוב ממיריסטורים",3,"faculty"],
+      ["00460266","שיטות הידור (קומפילציה)",3,"faculty"],["00460267","מבנה מחשבים",3,"faculty"],["00460268","הנדסת מעבדי מחשב",3,"faculty"],
+      ["00460271","תכנות ותכן מונחה עצמים",3,"faculty"],["00460272","עקרונות מערכות מבוזרות",3,"faculty"],["00460275","תרגום ואופטימיזציה דינמיים של קוד בינארי",3,"faculty"],
+      ["00460277","הבטחת נכונות של תוכנה",3,"faculty"],["00460278","מאיצים חישוביים ומערכות מואצות",3,"faculty"],["00460279","חישוב מקבילי מואץ",3,"faculty"],
+      ["00460280","עקרונות וכלים באבטחת מחשבים",3,"faculty"],["00460326","מבוא לאותות ומערכות ביולוגיים",3,"faculty"],["00460332","מערכות ראייה ושמיעה",3,"faculty"],
+      ["00460342","מבוא לתקשורת בסיבים אופטיים",3,"faculty"],["00460345","גרפיקה ממוחשבת",3,"faculty"],["00460733","תורת האינפורמציה",3,"faculty"],
+      ["00460734","תורת האינפורמציה לתקשורת קוונטית",3,"faculty"],["00460743","עיבוד אותות מרחבי",3,"faculty"],["00460745","עיבוד ספרתי של אותות",3,"faculty"],
+      ["00460746","אלגוריתמים ויישומים בראייה ממוחשבת",3,"faculty"],["00460747","למידה עמוקה לאותות דיבור",3,"faculty"],["00460773","התקני מל\"מ אלקטרואופטיים לגילוי",3,"faculty"],
+      ["00460831","מבוא לדימות רפואי",3,"faculty"],["00460851","לייזרים של מוליכים למחצה והתקנים פוטוניים משולבים",3,"faculty"],
+      ["00460853","ארכיטקטורות מחשבים מתקדמות",3,"faculty"],["00460864","ערוצי תקשורת מהירים בין שבבים",3,"faculty"],["00460868","יסודות תהליכים אקראיים",3,"faculty"],
+      ["00460880","תכן לוגי ממוחשב של שבבים",3,"faculty"],["00460881","אימות פורמלי לחומרה",3,"faculty"],["00460887","מבוא למחקר בפקולטה",1,"faculty"],
+      ["00460903","מעגלים משולבים ב-CMOS בתדר רדיו (RF)",3,"faculty"],["00460918","תכן פיסי ממוחשב של שבבים",3,"faculty"],["00460968","מערכות מיקרו-אלקטרו-מכניות",3,"faculty"],
+      ["00470003","קורס מתקדם בנושא מיוחד 4",1,"faculty"],["00470004","קורס מתקדם בנושא מיוחד 5",2,"faculty"],["00470006","קורס מתקדם בנושא מיוחד 6",3,"faculty"],
+      ["00450100","מעבדה לא\"מ בתקשורת",1,"lab"],["00450101","מעבדה בתקשורת ספרתית",1,"lab"],["00450102","מעבדה בבקרה לינארית",1,"lab"],
+      ["00450103","מעבדה בפוטוניקה",1,"lab"],["00450104","מעבדה במערכות ספרתיות",1,"lab"],["00450105","מעבדה ברשתות מחשבים",1,"lab"],
+      ["00450106","מעבדה באנרגיה ומערכות הספק",1,"lab"],["00450107","מעבדה בלמידה עמוקה",1,"lab"],["00450108","מעבדה בעיבוד תמונות",1,"lab"],
+      ["00450109","מעבדה בעיבוד אותות",1,"lab"],["00450110","מעבדה ב-VLSI אנלוגי",1,"lab"],["00450111","מעבדה ב-VLSI ספרתי",1,"lab"],
+      ["00450112","מעבדה באבטחת סייבר",1,"lab"],["00450113","מעבדה בסיסית בתוכנה",1,"lab"],["00450114","מעבדה מתקדמת בתוכנה",1,"lab"],
+      ["00450115","מעבדה בראייה ממוחשבת",1,"lab"],["00450116","מעבדה בארכיטקטורת מחשבים",1,"lab"],["00450117","מעבדה במעבדי מחשבים",1,"lab"],
+      ["00450118","מעבדה להתקני ננו-אלקטרוניקה",1,"lab"],["00450119","מעבדה בלמידה רובוטית",1,"lab"]
+    ];
+
+    const externalCourses = [
+      ["00340034","הינע חשמלי",3,"external"],["00340035","תרמודינמיקה 1",3,"external"],["00350001","מבוא לרובוטיקה",3,"external"],
+      ["00860755","בקרה אוטומטית של כלי טיס",3,"external"],["01040142","מבוא למרחבים מטריים וטופולוגיים",3,"external"],
+      ["01040144","טופולוגיה",3,"external"],["01040158","מבוא לחבורות",3,"external"],["01040165","פונקציות ממשיות",3,"external"],
+      ["01040177","גאומטריה דיפרנציאלית",3,"external"],["01040193","תורת האופטימיזציה",3,"external"],["01040279","מבוא לחוגים ושדות",3,"external"],
+      ["01040280","מודולים, חוגים וחבורות",3,"external"],["01040286","קומבינטוריקה",3,"external"],["01040293","תורת הקבוצות",3,"external"],
+      ["01060349","הסתברות מתקדמת",3,"external"],["01140210","פיזיקה של לייזרים",3,"external"],["01160031","מבוא לאינפורמציה וחישוב קוונטיים",3,"external"],
+      ["01160037","חישוב קוונטי רועש",3,"external"],["01160041","אופטיקה ואופטיקה קוונטית",3,"external"],["01240408","תורת הקוונטים ויישומיה בכימיה",3,"external"],
+      ["01260604","מעבדה בטכנולוגיות קוונטיות א'",3,"external"],["01260605","מעבדה מתקדמת בטכנולוגיות קוונטיות",3,"external"],
+      ["01340058","ביולוגיה 1",3,"external"],["02360309","מבוא לתורת הצפינה",3,"external"],["02360330","מבוא לאופטימיזציה",3,"external"],
+      ["02360350","הגנה ברשתות",3,"external"],["02360370","תכנות מקבילי ומבוזר",3,"external"],["02360990","מבוא לעיבוד אינפורמציה קוונטית",3,"external"],
+      ["03360208","אנליזה של שיטות באותות ביולוגיים",3,"external"],["03360522","מבוא לבקרה במערכות ביו-רפואיות",3,"external"]
+    ];
+
+    const chains = [
+      {id:"networks", name:"רשתות מחשבים", color:COLORS[0], min:3, required:["00440334","00460005"], courses:["00440334","00460005","00460001","00460002","00460203","00460197","00460195","00460205","00460209","00460272","00460280","02360350","00460733","00460881","02360309","01040193","02360330"]},
+      {id:"control", name:"בקרה ורובוטיקה", color:COLORS[1], min:3, required:["00440191"], oneOf:["00460192","00460212"], courses:["00440191","00460192","00460212","00440139","00460042","00440198","00460203","00460195","00460196","00460197","00460189","00460213","00460868","00350001","00860755","01040193","02360330"]},
+      {id:"comm", name:"תקשורת ואינפורמציה", color:COLORS[2], min:3, doubleMin:6, required:["00460206"], oneOf:["00460205","02360309","00460204","00460733","00460208"], courses:["00460206","00460204","00460205","00460208","00460733","02360309","00440214","00440198","00440334","00460005","00460187","00460201","00460216","00460242","00460256","00460734","00460743","00460868"]},
+      {id:"micro", name:"מיקרואלקטרוניקה וננו-אלקטרוניקה", color:COLORS[3], min:3, doubleMin:6, required:["00460225","00440231"], courses:["00460225","00440231","00460237","00460052","00460129","00460241","01240408","00440239","00460012","00460230","00460232","00460239","00460240","00460242","00460243","00460265","00460773","00460851","00460968"]},
+      {id:"em", name:"אלקטרומגנטיות ופוטוניקה", color:COLORS[4], min:3, doubleMin:6, oneOf:["00460248","00460256"], doubleRequired:["00460248","00460256"], courses:["00460248","00460256","00460052","00460053","00460055","00460216","00460241","00460242","00460243","00460244","00460249","00460250","00460251","00460342","00460773","00460851","01140210","01160041"]},
+      {id:"computers", name:"מחשבים", color:COLORS[5], min:4, doubleMin:7, required:["00460002"], pairRequired:["00460209","00460267"], courses:["00460209","00460267","00460002","00440334","00460005","00460054","00460195","00460197","00460237","00460265","00460266","00460268","00460271","00460272","00460275","00460277","00460278","00460279","00460280","02360350","00460345","00460853","00460864","00460880","00460918","02360370","02360990","01040193","02360330"]},
+      {id:"bio", name:"אותות ומערכות ביולוגיים", color:COLORS[6], min:3, required:["00460326"], oneOf:["00460332","00440191","03360522"], courses:["00460326","00460332","00440191","03360522","00460010","00460041","00460743","00460831","01340058","03360208"]},
+      {id:"signals", name:"עיבוד אותות ותמונות", color:COLORS[7], min:4, oneOf:["00460200","00440198"], courses:["00440198","00460200","00460010","00460745","00460195","00460197","00460201","00460249","00460332","00460345","00460733","00460743","00460746","00460747","00460831","00460868","01040193","02360330"]},
+      {id:"circuits", name:"מעגלים אלקטרוניים משולבים", color:COLORS[8], min:3, required:["00460237"], courses:["00460237","00460045","00460187","00460188","00460903","00440139","00440294","00460189","00460265","00460880","00440214","00460864","00460881","00460918"]},
+      {id:"honors", name:"מצטיינים: מחקרית/מתמטית", color:COLORS[9], min:3, oneOf:["00440180","01040142"], courses:["00440180","01040142","01040158","01040165","01040286","01040144","01040177","01040279","01040280","01040293","01060349"], note:"השרשרת המחקרית דורשת נושא אישי ועוד שלושה קורסים מעמיקים באישור מנחה; בממשק נספרים רק קורסים שמופיעים בסילבוס."},
+      {id:"ml", name:"למידת מכונה ומערכות נבונות", color:COLORS[10], min:3, required:["00460195"], oneOf:["00460202","00460203","00460211"], courses:["00460195","00460202","00460203","00460211","00460010","00440191","00460197","00460201","00460212","00460215","00460733","00460041","00460200","00460213","00460746","00460747","00460853","01040193","02360330"]},
+      {id:"power", name:"אנרגיה ומערכות הספק", color:COLORS[11], min:3, required:["00460042"], oneOf:["00440139","00340034"], courses:["00460042","00440139","00340034","00440191","00440198","00460044","00460045","00460197","00340035","01040193","02360330"]},
+      {id:"quantum", name:"טכנולוגיות קוונטיות", color:COLORS[12], min:3, doubleMin:6, required:["00460243"], oneOf:["02360990","01160031","00460734"], courses:["00460243","01260604","01260605","02360990","01160031","00460052","00460053","00460054","00460232","00460240","00460241","00460734","01160037"]}
+    ];
+
+    const state = {
+      taken: new Set(),
+      notes: "",
+      filters: {search:"", chain:"all", chainMode:"all", chainSet:new Set(), kind:"all", onlyMissing:false, onlyTaken:false}
+    };
+
+    const coursesByCode = new Map();
+    [...baseCourses, ...externalCourses].forEach(([code, name, credits, kind]) => {
+      coursesByCode.set(code, {code, name, credits, kind, chains: []});
+    });
+    chains.forEach(chain => {
+      chain.courses.forEach(code => {
+        if (!coursesByCode.has(code)) coursesByCode.set(code, {code, name:"קורס שמופיע בשרשרת", credits:3, kind:"external", chains:[]});
+        coursesByCode.get(code).chains.push(chain.id);
+      });
+    });
+    const courses = [...coursesByCode.values()].sort((a,b) => a.code.localeCompare(b.code));
+
+    const $ = id => document.getElementById(id);
+
+    function load() {
+      const raw = localStorage.getItem("technion-ece-planner");
+      if (raw) {
+        try {
+          const saved = JSON.parse(raw);
+          state.taken = new Set(saved.taken || []);
+          state.notes = saved.notes || "";
+        } catch {}
+      }
+      const hash = decodeHash();
+      if (hash) {
+        state.taken = new Set(hash.taken || []);
+        state.notes = hash.notes || "";
+      }
+    }
+
+    function persist() {
+      localStorage.setItem("technion-ece-planner", JSON.stringify({taken:[...state.taken], notes:state.notes}));
+    }
+
+    function chainEval(chain) {
+      const selected = chain.courses.filter(code => state.taken.has(code));
+      const missingRequired = (chain.required || []).filter(code => !state.taken.has(code));
+      let missingOneOf = [];
+      if (chain.oneOf && !chain.oneOf.some(code => state.taken.has(code))) missingOneOf = chain.oneOf.slice();
+      let pairOk = true;
+      if (chain.pairRequired) pairOk = chain.pairRequired.every(code => state.taken.has(code)) || (chain.required || []).every(code => state.taken.has(code));
+      const requiredOk = missingRequired.length === 0 && missingOneOf.length === 0 && pairOk;
+      const singleDone = requiredOk && selected.length >= chain.min;
+      let doubleDone = false;
+      if (chain.doubleMin) {
+        const doubleReq = chain.doubleRequired || chain.required || [];
+        const doubleReqOk = doubleReq.every(code => state.taken.has(code));
+        const doubleOneOfOk = !chain.oneOf || chain.oneOf.filter(code => state.taken.has(code)).length >= (chain.id === "comm" ? 2 : 1);
+        doubleDone = doubleReqOk && doubleOneOfOk && selected.length >= chain.doubleMin;
+      }
+      const units = doubleDone ? 2 : singleDone ? 1 : 0;
+      return {selected, missingRequired, missingOneOf, requiredOk, singleDone, doubleDone, units, pairOk};
+    }
+
+    function renderChains() {
+      const box = $("chains");
+      box.innerHTML = "";
+      const orderedChains = chains
+        .map((chain, index) => ({chain, ev: chainEval(chain), index}))
+        .sort((a, b) => chainSortScore(a.chain, a.ev) - chainSortScore(b.chain, b.ev) || a.index - b.index);
+      orderedChains.forEach(({chain, ev}) => {
+        const needed = ev.doubleDone ? chain.doubleMin : chain.min;
+        const div = document.createElement("div");
+        div.className = `chain ${isChainSelected(chain.id) ? "active" : ""} ${ev.doubleDone ? "double" : ev.singleDone ? "done" : ""}`;
+        div.innerHTML = `
+          <div class="chain-head">
+            <div class="chain-title"><span class="dot" style="background:${chain.color}"></span>${chain.name}</div>
+            <span class="badge ${ev.doubleDone ? "double" : ev.singleDone ? "ok" : ""}">${ev.doubleDone ? "כפולה" : ev.singleDone ? "סגורה" : `${ev.selected.length}/${needed}`}</span>
+          </div>
+          <div class="progress"><div class="bar" style="width:${Math.min(100, ev.selected.length / needed * 100)}%; background:${ev.doubleDone ? "var(--blue)" : chain.color}"></div></div>
+          <div class="req">${describeRequirements(chain, ev)}</div>
+        `;
+        div.title = "לחיצה תסנן את רשימת הקורסים לפי השרשרת הזו";
+        div.addEventListener("click", () => {
+          state.filters.chainMode = "chains";
+          state.filters.chainSet = new Set([chain.id]);
+          $("chainFilter").value = chain.id;
+          readFilters();
+          render();
+        });
+        box.appendChild(div);
+      });
+    }
+
+    function chainSortScore(chain, ev) {
+      const target = ev.doubleDone ? chain.doubleMin : chain.min;
+      const missingCourses = Math.max(0, target - ev.selected.length);
+      const missingRules =
+        ev.missingRequired.length +
+        (ev.missingOneOf.length ? 1 : 0) +
+        (ev.pairOk ? 0 : 1);
+      if (ev.units > 0) return -100 - ev.units;
+      return missingRules * 10 + missingCourses;
+    }
+
+    function renderChainPicks() {
+      $("modeAll").classList.toggle("active", state.filters.chainMode === "all");
+      $("modeChains").classList.toggle("active", state.filters.chainMode === "chains");
+      const box = $("chainPicks");
+      box.innerHTML = "";
+      chains.forEach(chain => {
+        const btn = document.createElement("button");
+        btn.className = `chain-pick ${isChainSelected(chain.id) ? "active" : ""}`;
+        btn.innerHTML = `<span class="dot" style="background:${chain.color}"></span>${chain.name}`;
+        btn.addEventListener("click", () => {
+          state.filters.chainMode = "chains";
+          if (state.filters.chainSet.has(chain.id)) state.filters.chainSet.delete(chain.id);
+          else state.filters.chainSet.add(chain.id);
+          if (state.filters.chainSet.size === 0) state.filters.chainSet.add(chain.id);
+          $("chainFilter").value = state.filters.chainSet.size === 1 ? [...state.filters.chainSet][0] : "all";
+          render();
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function isChainSelected(id) {
+      return state.filters.chainMode === "chains" && state.filters.chainSet.has(id);
+    }
+
+    function courseName(code) {
+      return coursesByCode.get(code)?.name || code;
+    }
+
+    function describeRequirements(chain, ev) {
+      const parts = [];
+      if (chain.required?.length) parts.push("מחייב: " + chain.required.map(c => `${c} ${courseName(c)}`).join(", "));
+      if (chain.oneOf?.length) parts.push("אחד מ: " + chain.oneOf.map(c => c).join(", "));
+      if (chain.doubleMin) parts.push(`כפולה: ${chain.doubleMin} קורסים`);
+      if (chain.note) parts.push(chain.note);
+      const missing = [];
+      if (ev.missingRequired.length) missing.push("חסר מחייב: " + ev.missingRequired.join(", "));
+      if (ev.missingOneOf.length) missing.push("חסר אחד מתוך קבוצה");
+      if (!ev.pairOk) missing.push("חסר זוג חלופי נדרש");
+      return `${parts.join(" | ")}${missing.length ? " | " + missing.join(" | ") : ""}`;
+    }
+
+    function renderStatus() {
+      const evals = chains.map(chainEval);
+      const units = evals.reduce((sum, ev) => sum + ev.units, 0);
+      const selectedCourses = courses.filter(c => state.taken.has(c.code));
+      const credits = selectedCourses.reduce((sum,c) => sum + Number(c.credits || 0), 0);
+      $("takenCount").textContent = selectedCourses.length;
+      $("takenCredits").textContent = Number.isInteger(credits) ? credits : credits.toFixed(1);
+      $("chainUnits").textContent = units;
+
+      const status = $("statusBox");
+      status.innerHTML = "";
+      status.appendChild(notice(units >= 3 ? "ok" : "warn", units >= 3 ? "סגרת לפחות 3 שרשראות לפי הסימונים הנוכחיים." : `חסרות עוד ${3 - units} שרשראות לסגירה.`));
+      status.appendChild(notice(credits >= 41.5 ? "ok" : "warn", credits >= 41.5 ? "יש לפחות 41.5 נקודות בחירה פקולטית משוערות מעבר ל-104 נק' חובה." : `להגעה ל-145.5 חובה+פקולטית צריך בערך ${Math.max(0, 41.5 - credits).toFixed(1)} נק' בחירה נוספות.`));
+      const labs = selectedCourses.filter(c => c.kind === "lab").reduce((s,c) => s + c.credits, 0);
+      if (labs > 4) status.appendChild(notice("bad", "סומנו מעל 4 נקודות מעבדה. לפי הסילבוס יש מגבלה על הכרה במעבדות כבחירה פקולטית."));
+    }
+
+    function notice(type, text) {
+      const div = document.createElement("div");
+      div.className = `notice ${type}`;
+      div.textContent = text;
+      return div;
+    }
+
+    function renderCourses() {
+      const grid = $("courses");
+      const filtered = courses.filter(course => {
+        const q = state.filters.search.trim();
+        if (q && !(course.code.includes(q) || course.name.includes(q))) return false;
+        if (state.filters.kind !== "all" && course.kind !== state.filters.kind) return false;
+        if (state.filters.chainMode === "chains" && !course.chains.some(id => state.filters.chainSet.has(id))) return false;
+        if (state.filters.onlyTaken && !state.taken.has(course.code)) return false;
+        if (state.filters.onlyMissing && !helpsMissing(course)) return false;
+        return true;
+      });
+      $("visibleCount").textContent = `${filtered.length} מתוך ${courses.length}`;
+      grid.innerHTML = filtered.length ? "" : `<div class="empty panel">לא נמצאו קורסים בסינון הנוכחי.</div>`;
+      filtered.forEach(course => {
+        const div = document.createElement("div");
+        div.className = `course ${state.taken.has(course.code) ? "taken" : ""}`;
+        const related = course.chains.map(id => chains.find(c => c.id === id)).filter(Boolean);
+        div.innerHTML = `
+          <div class="course-top">
+            <div>
+              <span class="code">${course.code}</span>
+              <h3>${course.name}</h3>
+            </div>
+            <span class="badge">${course.credits} נק'</span>
+          </div>
+          <div class="meta">
+            <span class="tag">${kindLabel(course.kind)}</span>
+            ${related.map(c => `<span class="tag" style="background:${c.color}1f;color:${c.color}">${c.name}</span>`).join("")}
+          </div>
+          <button class="${state.taken.has(course.code) ? "" : "primary"}" data-code="${course.code}">${state.taken.has(course.code) ? "בטל סימון" : "סמן שנלקח"}</button>
+        `;
+        div.querySelector("button").addEventListener("click", () => toggleCourse(course.code));
+        grid.appendChild(div);
+      });
+    }
+
+    function kindLabel(kind) {
+      return kind === "lab" ? "מעבדה" : kind === "external" ? "חוץ-פקולטי בשרשרת" : "בחירה פקולטית";
+    }
+
+    function helpsMissing(course) {
+      if (state.taken.has(course.code)) return false;
+      return course.chains.some(id => {
+        const chain = chains.find(c => c.id === id);
+        return chainEval(chain).units === 0;
+      });
+    }
+
+    function toggleCourse(code) {
+      if (state.taken.has(code)) state.taken.delete(code);
+      else state.taken.add(code);
+      persist();
+      render();
+    }
+
+    function setupFilters() {
+      const chainFilter = $("chainFilter");
+      chainFilter.innerHTML = `<option value="all">כל השרשראות</option>` + chains.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+      ["search","chainFilter","kindFilter","onlyMissing","onlyTaken"].forEach(id => {
+        $(id).addEventListener("input", () => { readFilters(); render(); });
+        $(id).addEventListener("change", () => { readFilters(); render(); });
+      });
+    }
+
+    function readFilters() {
+      state.filters.search = $("search").value;
+      state.filters.chain = $("chainFilter").value;
+      if (document.activeElement === $("chainFilter") && state.filters.chain === "all") {
+        state.filters.chainMode = "all";
+        state.filters.chainSet.clear();
+      } else if (state.filters.chain !== "all") {
+        state.filters.chainMode = "chains";
+        state.filters.chainSet = new Set([state.filters.chain]);
+      }
+      state.filters.kind = $("kindFilter").value;
+      state.filters.onlyMissing = $("onlyMissing").checked;
+      state.filters.onlyTaken = $("onlyTaken").checked;
+    }
+
+    function render() {
+      renderStatus();
+      renderChains();
+      renderChainPicks();
+      renderCourses();
+    }
+
+    function exportPlan() {
+      const data = JSON.stringify({taken:[...state.taken], exportedAt:new Date().toISOString()}, null, 2);
+      download("technion-ece-plan.json", data, "application/json");
+    }
+
+    function exportCsv() {
+      const rows = [["code","name","credits","kind","chains"]];
+      courses.filter(c => state.taken.has(c.code)).forEach(c => rows.push([c.code,c.name,c.credits,kindLabel(c.kind),c.chains.map(id => chains.find(x => x.id === id)?.name).join("; ")]));
+      const csv = rows.map(row => row.map(cell => `"${String(cell).replaceAll('"','""')}"`).join(",")).join("\n");
+      download("technion-ece-courses.csv", "\ufeff" + csv, "text/csv;charset=utf-8");
+    }
+
+    function download(name, content, type) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([content], {type}));
+      a.download = name;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function encodeHash() {
+      const payload = btoa(unescape(encodeURIComponent(JSON.stringify({taken:[...state.taken]}))));
+      return `${location.origin}${location.pathname}#plan=${payload}`;
+    }
+
+    function decodeHash() {
+      const match = location.hash.match(/plan=([^&]+)/);
+      if (!match) return null;
+      try { return JSON.parse(decodeURIComponent(escape(atob(match[1])))); } catch { return null; }
+    }
+
+    function suggest() {
+      const open = chains.map(c => [c, chainEval(c)]).filter(([,ev]) => ev.units === 0)
+        .sort((a,b) => (a[0].min - a[1].selected.length) - (b[0].min - b[1].selected.length))[0];
+      if (!open) return alert("כל השרשראות האפשריות כבר נסגרו לפי הסימונים.");
+      $("chainFilter").value = open[0].id;
+      $("onlyMissing").checked = true;
+      readFilters();
+      render();
+    }
+
+    function bindActions() {
+      $("exportJson").addEventListener("click", exportPlan);
+      $("exportCsv").addEventListener("click", exportCsv);
+      $("printPlan").addEventListener("click", () => window.print());
+      $("shareLink").addEventListener("click", async () => {
+        const link = encodeHash();
+        try {
+          await navigator.clipboard.writeText(link);
+          alert("קישור השיתוף הועתק.");
+        } catch {
+          prompt("קישור השיתוף:", link);
+        }
+      });
+      $("clearAll").addEventListener("click", () => {
+        if (confirm("לנקות את כל הסימונים?")) {
+          state.taken.clear();
+          $("notes").value = "";
+          persist();
+          render();
+        }
+      });
+      $("importJson").addEventListener("change", event => {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(reader.result);
+            state.taken = new Set(data.taken || []);
+            state.notes = data.notes || "";
+            persist();
+            render();
+          } catch {
+            alert("לא הצלחתי לקרוא את קובץ התכנון.");
+          }
+        };
+        reader.readAsText(file);
+      });
+      $("allChains").addEventListener("click", () => {
+        $("chainFilter").value = "all";
+        state.filters.chainMode = "all";
+        state.filters.chainSet.clear();
+        readFilters();
+        render();
+      });
+      $("modeAll").addEventListener("click", () => {
+        state.filters.chainMode = "all";
+        state.filters.chainSet.clear();
+        $("chainFilter").value = "all";
+        render();
+      });
+      $("modeChains").addEventListener("click", () => {
+        state.filters.chainMode = "chains";
+        if (state.filters.chainSet.size === 0) state.filters.chainSet.add(chains[0].id);
+        $("chainFilter").value = state.filters.chainSet.size === 1 ? [...state.filters.chainSet][0] : "all";
+        render();
+      });
+    }
+
+    load();
+    setupFilters();
+    bindActions();
+    render();
+  </script>
+</body>
+</html>
